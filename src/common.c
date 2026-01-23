@@ -46,7 +46,8 @@ INCLUDE FILES: common.h
 * PARAMETERS
 * \is
 * \i <pPressureConfig> 
-* [out] A pointer to PRESSURE_CONFIG structure where the configuration will be stored.
+* [out] A pointer to PRESSURE_CONFIG structure where the configuration will be * stored.
+* \ie
 * 
 * GLOBALS: N/A
 * 
@@ -56,14 +57,14 @@ INCLUDE FILES: common.h
 * when the value is copied to <pPressureConfig> successfully
 * \i <ERROR_INVALID> 
 * if the <pPressureConfig> is NULL
-* 
+* \ie
 * ERRNO: N/A
 * 
 * \INTERNAL 
 * This function uses the LOWER_THRESHOLD_LIMIT, UPPER_THRESHOLD_LIMIT,
 * OPERATING_RANGE_MIN, OPERATING_RANGE_MAX macro for setting the configuration * values. 
 */ 
-STATUS ReadPressureConfig(
+STATUS commonPressureConfigRead(
                             PRESSURE_CONFIG *pPressureConfig /* Pointer to pressure configuration */
                         )
 {
@@ -115,7 +116,7 @@ STATUS ReadPressureConfig(
 * \INTERNAL
 */
 
-STATUS ProcessData(
+STATUS commonDataProcess(
                     PRESSURE_CONFIG *pPressureConfig /* Pointer to pressure configuration */
                 )
 {
@@ -131,7 +132,7 @@ STATUS ProcessData(
         /* Valid pointer */
     }
 
-    status = ReadData(&dataValue);
+    status = commonPressureDataRead(&dataValue);
 
     if (status != NO_ERROR)
     {
@@ -157,7 +158,7 @@ STATUS ProcessData(
             status = NO_ERROR;
         }
 
-        LogInfo(dataStr);
+        commonInfoLog(dataStr);
 
     }
    
@@ -193,8 +194,8 @@ STATUS ProcessData(
 *
 * \INTERNAL
 */
-STATUS GetDateTimeString(
-                        char *dateTimeStr,  /*< pointer to character array */
+STATUS commonDateTimeStringGet(
+                        char *pdateTimeStr,  /*< pointer to character array */
                         size_t maxLen       /* maximum length of the buffer*/
                        )
 {
@@ -202,7 +203,7 @@ STATUS GetDateTimeString(
     time_t rawTime      = DEF_CLEAR;
     STATUS status       = NO_ERROR;
 
-    if (dateTimeStr == NULL || maxLen == DEF_CLEAR)
+    if (pdateTimeStr == NULL || maxLen == DEF_CLEAR)
     {
         status = ERROR_INVALID;
     }
@@ -219,12 +220,12 @@ STATUS GetDateTimeString(
             
             if (timeInfo != NULL)
             {
-                strftime(dateTimeStr, maxLen, "%Y-%m-%d %H:%M:%S", timeInfo);
+                strftime(pdateTimeStr, maxLen, "%Y-%m-%d %H:%M:%S", timeInfo);
             }
             else
             {
-                strncpy(dateTimeStr, "Unknown Date", maxLen - 1);
-                dateTimeStr[maxLen - 1] = '\0';
+                strncpy(pdateTimeStr, "Unknown Date", maxLen - 1);
+                pdateTimeStr[maxLen - 1] = '\0';
             }
         }
 
@@ -260,7 +261,7 @@ STATUS GetDateTimeString(
 *
 * \INTERNAL
 */
-STATUS LogError(
+STATUS commonErrorLog(
                 const char *pErrorMsg /* Pointer to error message string */
                )
 {
@@ -277,7 +278,7 @@ STATUS LogError(
         /* Valid pointer */
     }
 
-    if (GetDateTimeString(dateStr, sizeof(dateStr)) == NO_ERROR)
+    if (commonDateTimeStringGet(dateStr, sizeof(dateStr)) == NO_ERROR)
     {
         snprintf(cMessage, sizeof(cMessage), "[%s] %s", dateStr, pErrorMsg);
         cMessage[sizeof(cMessage) - 1] = '\0';
@@ -318,7 +319,7 @@ STATUS LogError(
 *
 * \INTERNAL
 */
-STATUS ReadData(
+STATUS commonPressureDataRead(
                     uint32_t *dataValue /* Pointer to store pressure data */
                 )
 {
@@ -361,7 +362,7 @@ STATUS ReadData(
 *
 * \INTERNAL
 */
-STATUS LogInfo(
+STATUS commonInfoLog(
                 const char *infoMsg /* Pointer to info message string */
                 )
 {
@@ -369,7 +370,7 @@ STATUS LogInfo(
     char dateStr[DATE_STR_MAX_LENGTH];
     STATUS status = NO_ERROR;
 
-    if (GetDateTimeString(dateStr, sizeof(dateStr)) == NO_ERROR)
+    if (commonDateTimeStringGet(dateStr, sizeof(dateStr)) == NO_ERROR)
     {
         snprintf(cMessage, sizeof(cMessage), "[%s] %s", dateStr, infoMsg);
         cMessage[sizeof(cMessage) - 1] = '\0';

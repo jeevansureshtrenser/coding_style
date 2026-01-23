@@ -64,11 +64,11 @@ int32_t main(void)
     PRESSURE_CONFIG pressureConfig = {DEF_CLEAR};
     STATUS          status = NO_ERROR;
 
-    status = ReadPressureConfig(&pressureConfig);
+    status = commonPressureConfigRead(&pressureConfig);
 
     if (status != NO_ERROR)
     {
-        LogError("Failed to read pressure configuration");
+        commonErrorLog("Failed to read pressure configuration");
         return FAILURE;
     }
     else 
@@ -82,11 +82,11 @@ int32_t main(void)
 
     while(FOREVER)
     {
-        status = ProcessData(&pressureConfig);
+        status = commonDataProcess(&pressureConfig);
         
         if (status != NO_ERROR)
         {
-            LogError("Failed to process pressure data");
+            commonErrorLog("Failed to process pressure data");
         }
         else
         {
@@ -96,6 +96,6 @@ int32_t main(void)
         sleep(ONE_SECOND); /* Sleep for 1 second before next read */
     }
 
-    LogError("Pressure data processed successfully\n");
+    commonErrorLog("Pressure data processed successfully\n");
     return SUCCESS;
 }

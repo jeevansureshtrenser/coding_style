@@ -73,11 +73,11 @@ typedef struct
 }PRESSURE_CONFIG;
 
 /* function declarations */
-extern STATUS   ReadPressureConfig(PRESSURE_CONFIG *pressureConfig);
-extern STATUS   ProcessData(PRESSURE_CONFIG *pressureConfig);
-extern STATUS   LogError(const char *errorMsg);
-extern STATUS   LogInfo(const char *infoMsg);
-extern STATUS   ReadData(uint32_t *dataValue);
-extern STATUS   GetDateTimeString(char *dateTimeStr, size_t maxLen);
+extern STATUS   commonPressureConfigRead(PRESSURE_CONFIG *pressureConfig);
+extern STATUS   commonDataProcess(PRESSURE_CONFIG *pressureConfig);
+extern STATUS   commonErrorLog(const char *errorMsg);
+extern STATUS   commonInfoLog(const char *infoMsg);
+extern STATUS   commonPressureDataRead(uint32_t *dataValue);
+extern STATUS   commonDateTimeStringGet(char *pdateTimeStr, size_t maxLen);
 
 #endif /* __INCcommonh_ */
